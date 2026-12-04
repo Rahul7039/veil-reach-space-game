@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veil Reach — Chart the Whisper</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="space" width="1280" height="720"></canvas>
+
+  <!-- Top bar: resources -->
+  <header id="topbar">
+    <div class="brand">VEIL REACH <span>// SS WAYFINDER</span></div>
+    <div class="meters">
+      <div class="meter"><label>FUEL</label><div class="bar"><div id="fuelFill" class="fill fuel"></div></div><span id="fuelNum">100</span></div>
+      <div class="meter"><label>HULL</label><div class="bar"><div id="hullFill" class="fill hull"></div></div><span id="hullNum">100</span></div>
+      <div class="meter"><label>SIGNAL</label><div class="bar"><div id="sigFill" class="fill signal"></div></div><span id="sigNum">—</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>CREDITS</label><b id="creditsNum">0</b></div>
+      <div class="stat"><label>SURVEY</label><b id="surveyNum">0%</b></div>
+      <div class="stat"><label>WINDOW</label><b id="clockNum">12:00</b></div>
+    </div>
+  </header>
+
+  <!-- Objective line -->
+  <div id="objective">OBJECTIVE — Chart the sector. Triangulate the Whisper from three bearings, find the Lost Beacon, and bring the Wayfinder home.</div>
+
+  <!-- Captain's log -->
+  <aside id="logPanel">
+    <h2>CAPTAIN'S LOG</h2>
+    <ol id="logList"></ol>
+  </aside>
+
+  <!-- Discovery banner -->
+  <div id="banner" class="hidden"><div id="bannerTitle"></div><div id="bannerSub"></div></div>
+
+  <!-- Context hint -->
+  <div id="hint">WASD / ARROWS — THRUST &nbsp;·&nbsp; CLICK — SET COURSE &nbsp;·&nbsp; E — SCAN / SURVEY &nbsp;·&nbsp; Q — TRIANGULATE &nbsp;·&nbsp; SPACE — BRAKE &nbsp;·&nbsp; P — PAUSE</div>
+
+  <!-- Toasts -->
+  <div id="toast" class="hidden"></div>
+
+  <!-- Title screen -->
+  <div id="titleScreen">
+    <div class="titleCard">
+      <div class="kicker">MAKE.FUN // DEEP SURVEY EXPEDITION 07</div>
+      <h1>VEIL REACH</h1>
+      <p class="tagline">Chart the Whisper.</p>
+      <p class="brief">You are the survey pilot of the <b>SS Wayfinder</b>, alone in the unmapped Veil Reach.
+      Something out here is broadcasting — the <b>Whisper</b> — and no chart names it. One scan only gives you a
+      bearing. Fly to three different vantage points, take three bearings, and where they cross, the Lost Beacon waits.
+      Survey planets for credits, mind your fuel, and slingshot the twin stars — the long way home is the expensive way.</p>
+      <ul class="controls">
+        <li><b>WASD / Arrows</b> — thrust (fuel burns, drift is real)</li>
+        <li><b>Click</b> — autopilot to a point</li>
+        <li><b>E</b> — scan a nearby world, survey it, dock, scoop a gas giant</li>
+        <li><b>Q</b> — triangulation bearing on the Whisper</li>
+        <li><b>Space</b> — brake &nbsp;·&nbsp; <b>M</b> — sound &nbsp;·&nbsp; <b>P</b> — pause</li>
+      </ul>
+      <button id="launchBtn">LAUNCH EXPEDITION</button>
+      <p class="fine">12-minute window · survey pays · the Beacon pays most · bring her home</p>
+    </div>
+  </div>
+
+  <!-- End screen -->
+  <div id="endScreen" class="hidden">
+    <div class="titleCard">
+      <div class="kicker" id="endKicker">EXPEDITION COMPLETE</div>
+      <h1 id="endTitle">THE WAYFINDER RETURNS</h1>
+      <p class="brief" id="endStory"></p>
+      <table id="scoreTable"></table>
+      <div class="finalScore">FINAL SCORE <b id="finalScore">0</b></div>
+      <button id="againBtn">FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
